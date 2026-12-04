@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>ZXR Studio AI</title>
+<link rel="icon" href="/logo.svg">
+<style>
+:root{--bg:#090711;--panel:#12101e;--panel2:#191529;--line:#2a2440;--purple:#9b72ff;--purple2:#7045db;--text:#f5f1ff;--muted:#aaa2bd;--green:#37d996;--red:#ff637d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#241442 0,transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,textarea,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:#0d0b16;border-left:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 6px 20px;border-bottom:1px solid var(--line)}
+.brand img{width:45px;height:45px}.brand strong{font-size:20px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:11px}
+.nav{display:grid;gap:8px}.nav button{background:transparent;text-align:right;padding:12px 14px;border-radius:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.nav button.active,.nav button:hover{background:#211938;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-note{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:12px;line-height:1.7}
+main{padding:26px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:12px;color:var(--muted);white-space:nowrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-left:7px}.dot.on{background:var(--green);box-shadow:0 0 12px #37d99688}
+.hero{background:linear-gradient(120deg,#211638,#171126 60%,#17102a);border:1px solid #49356d;border-radius:20px;padding:23px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"ZXR";position:absolute;left:25px;top:0;font-size:100px;font-weight:900;color:#ffffff08;letter-spacing:-8px}
+.hero h2{margin:0 0 8px;font-size:22px}.hero p{color:#c7bddc;margin:0;max-width:650px;line-height:1.7;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 22px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.mini b{display:block;margin:8px 0 3px}.mini span{color:var(--muted);font-size:12px}.mini i{font-style:normal;font-size:20px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head strong{font-size:14px}.panel-body{padding:15px}
+textarea{width:100%;background:#0b0913;border:1px solid #302844;border-radius:12px;color:#f5f1ff;padding:14px;resize:vertical;outline:none;line-height:1.65}
+textarea:focus{border-color:var(--purple)}#prompt{min-height:125px}#code{min-height:330px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;tab-size:2}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.btn{background:#28213a;border:1px solid #40335c;padding:10px 13px;border-radius:10px;font-size:13px}.btn.primary{background:linear-gradient(120deg,var(--purple2),#9568ff);border:0;font-weight:700}.btn:hover{filter:brightness(1.15)}
+.result{background:#0b0913;border:1px solid var(--line);border-radius:12px;padding:13px;min-height:120px;white-space:pre-wrap;line-height:1.75;font-size:13px;overflow-wrap:anywhere}.result:empty:before{content:"رد المساعد سيظهر هنا...";color:#6e667e}
+.check{display:flex;align-items:center;gap:9px;padding:12px;border-radius:11px;background:#0b0913;border:1px solid var(--line);font-size:13px;margin-bottom:12px}.check.good{border-color:#216b51}.check.bad{border-color:#773246}.symbol{font-size:20px;font-weight:800}.good .symbol{color:var(--green)}.bad .symbol{color:var(--red)}
+.hidden{display:none!important}.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+.saved-list{display:grid;gap:9px}.saved{display:flex;justify-content:space-between;align-items:center;background:#0b0913;border:1px solid var(--line);border-radius:11px;padding:11px;font-size:13px;gap:10px}
+.chatlog{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto;margin-bottom:12px}.bubble{padding:12px 14px;border-radius:13px;white-space:pre-wrap;line-height:1.7;font-size:13px;max-width:95%}.bubble.user{background:#30204d;align-self:flex-start}.bubble.ai{background:#0b0913;border:1px solid var(--line);align-self:flex-end}
+footer{text-align:center;color:#706980;font-size:11px;padding:25px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-left:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding-bottom:10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.side-note{display:none}main{padding:16px}.workspace{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero:after{font-size:65px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><img src="/logo.svg" alt="ZXR"><div><strong>ZXR STUDIO</strong><small>AI ROBLOX CODING</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+  <button data-page="assistant"><span class="ico">✦</span>مساعد ChatGPT</button>
+  <button data-page="editor"><span class="ico">⌘</span>محرر السكربتات</button>
+  <button data-page="tester"><span class="ico">✓</span>فاحص الأكواد</button>
+  <button data-page="library"><span class="ico">▤</span>مكتبتي</button>
+ </nav>
+ <div class="side-note">نسخة ويب تجريبية من ZXR Studio AI.<br>احفظ مفاتيح API في الخادم فقط، ولا تشاركها.</div>
+</aside>
+<main>
+ <header class="top"><div><h1 id="pageTitle">مرحبًا بك في ZXR Studio</h1><div class="sub" id="pageSub">مساحتك لصناعة سكربتات Roblox بذكاء اصطناعي</div></div><div class="status"><span class="dot" id="apiDot"></span><span id="apiText">جاري فحص اتصال AI</span></div></header>
+
+ <section id="home" class="page">
+  <div class="hero"><h2>حوّل أفكارك إلى سكربتات Roblox</h2><p>اكتب فكرتك، اطلب من المساعد إنشاء كود Luau، راجعه في المحرر، ثم نفّذ الفحص المبدئي قبل تجربته في Roblox Studio.</p></div>
+  <div class="cards">
+   <div class="mini"><i>✦</i><b>مساعد ذكي</b><span>مساعدة في كتابة وتطوير Luau</span></div>
+   <div class="mini"><i>⌘</i><b>محرر أكواد</b><span>اكتب وعدّل وانسخ سكربتاتك</span></div>
+   <div class="mini"><i>✓</i><b>فحص مبدئي</b><span>تحقق من الأقواس والاقتباسات</span></div>
+  </div>
+  <div class="workspace">
+   <div class="panel"><div class="panel-head"><strong>✦ ابدأ مع المساعد</strong><button class="btn" onclick="go('assistant')">فتح المساعد ←</button></div><div class="panel-body"><p class="sub">مثال: اصنع نظام عملات يحفظ رصيد اللاعب.</p><textarea id="homePrompt" placeholder="اكتب فكرة السكربت الذي تريده..."></textarea><div class="actions"><button class="btn primary" onclick="fromHome()">إنشاء سكربت بالذكاء الاصطناعي</button></div></div></div>
+   <div class="panel"><div class="panel-head"><strong>حالة المشروع</strong></div><div class="panel-body"><div class="check good"><span class="symbol">✓</span><div>المحرر جاهز للاستخدام</div></div><div class="check"><span class="symbol">i</span><div>ربط OpenAI يحتاج مفتاحًا في الخادم</div></div><div class="hint">هذه الأداة لا تتصل بحساب Roblox ولا تنشر سكربتات تلقائيًا.</div></div></div>
+  </div>
+ </section>
+
+ <section id="assistant" class="page hidden">
+  <div class="panel"><div class="panel-head"><strong>✦ ZXR AI — مساعد برمجة Roblox</strong><button class="btn" onclick="clearChat()">مسح المحادثة</button></div><div class="panel-body">
+   <div class="chatlog" id="chatlog"></div>
+   <textarea id="prompt" placeholder="مثال: اكتب لي سكربت باب يفتح عند اقتراب اللاعب..."></textarea>
+   <div class="actions"><button class="btn primary" id="sendBtn" onclick="sendPrompt()">إرسال إلى ChatGPT ✦</button><button class="btn" onclick="attachCode()">إرفاق كود المحرر</button></div>
+   <div class="hint">اطلب تحديد نوع السكربت ومكان وضعه في Explorer. الرد يعتمد على إعداد API في الخادم.</div>
+  </div></div>
+ </section>
+
+ <section id="editor" class="page hidden">
+  <div class="panel"><div class="panel-head"><strong>⌘ محرر Luau</strong><div class="actions" style="margin:0"><button class="btn" onclick="copyCode()">نسخ</button><button class="btn" onclick="downloadCode()">تنزيل .lua</button></div></div>
+  <div class="panel-body"><textarea id="code" spellcheck="false" placeholder="-- اكتب كود Luau هنا..."></textarea><div class="actions"><button class="btn primary" onclick="runCheck()">فحص الكود ✓</button><button class="btn" onclick="saveScript()">حفظ في مكتبتي</button><button class="btn" onclick="go('assistant')">اطلب تعديلًا من AI</button></div><div id="editorCheck" class="hint">الفحص المبدئي يتحقق من توازن الأقواس والاقتباسات وبعض الأخطاء الشائعة.</div></div></div>
+ </section>
+
+ <section id="tester" class="page hidden">
+  <div class="panel"><div class="panel-head"><strong>✓ فاحص السكربتات</strong><span class="sub">Static Luau check</span></div><div class="panel-body">
+   <textarea id="testCode" spellcheck="false" placeholder="الصق السكربت هنا لفحصه..." style="min-height:260px;direction:ltr;text-align:left;font-family:ui-monospace,monospace"></textarea>
+   <div class="actions"><button class="btn primary" onclick="testNow()">ابدأ الفحص</button><button class="btn" onclick="copyToEditor()">فتح في المحرر</button></div>
+   <div id="testResult" class="hint">ستظهر نتيجة الفحص هنا.</div>
+   <p class="hint">علامة ✓ تعني اجتياز الفحوصات المبدئية فقط، ولا تضمن أن السكربت يعمل داخل Roblox. لاختبار اللعبة فعليًا استخدم Roblox Studio ثم Play / Run.</p>
+  </div></div>
+ </section>
+
+ <section id="library" class="page hidden">
+  <div class="panel"><div class="panel-head"><strong>▤ مكتبتي</strong><button class="btn" onclick="refreshLibrary()">تحديث</button></div><div class="panel-body"><div id="savedList" class="saved-list"></div><div class="hint">تُحفظ السكربتات محليًا في هذا المتصفح فقط.</div></div></div>
+ </section>
+ <footer>ZXR Studio AI · صُنع لمساعدة مطوري Roblox</footer>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const titles={home:["مرحبًا بك في ZXR Studio","مساحتك لصناعة سكربتات Roblox بذكاء اصطناعي"],assistant:["مساعد ChatGPT","اسأل عن أي شيء يخص Roblox وLuau"],editor:["محرر السكربتات","اكتب الكود وعدّله واحفظه"],tester:["فاحص الأكواد","فحص مبدئي قبل الاختبار داخل Roblox Studio"],library:["مكتبتي","سكربتاتك المحفوظة على هذا الجهاز"]};
+let history=[];
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=titles[page][0];$("pageSub").textContent=titles[page][1];if(page==="library")refreshLibrary();if(page==="tester")$("testCode").value=$("code").value}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+async function checkApi(){try{let r=await fetch("/api/status");let d=await r.json();$("apiDot").classList.toggle("on",d.configured);$("apiText").textContent=d.configured?"AI متصل بالإعدادات":"AI يحتاج إعداد API"}catch{$("apiText").textContent="الخادم غير متصل"}}
+function fromHome(){$("prompt").value=$("homePrompt").value;go("assistant");sendPrompt()}
+function attachCode(){$("prompt").value+=($("prompt").value?"\n\n":"")+"راجع هذا الكود:\n"+$("code").value}
+function addBubble(role,text){let d=document.createElement("div");d.className="bubble "+role;d.textContent=text;$("chatlog").appendChild(d);$("chatlog").scrollTop=$("chatlog").scrollHeight}
+async function sendPrompt(){
+ let message=$("prompt").value.trim();if(!message)return;
+ $("prompt").value="";addBubble("user",message);let btn=$("sendBtn");btn.disabled=true;btn.textContent="جاري التفكير...";
+ try{let r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,code:$("code").value,history})});let d=await r.json();if(!r.ok)throw new Error(d.error||"حدث خطأ");addBubble("ai",d.reply);history.push({role:"user",content:message},{role:"assistant",content:d.reply});}
+ catch(e){addBubble("ai","تعذر إكمال الطلب: "+e.message+"\n\nتأكد من تشغيل الخادم وإضافة مفتاح API الجديد في ملف .env.");}
+ finally{btn.disabled=false;btn.textContent="إرسال إلى ChatGPT ✦"}
+}
+$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendPrompt()}});
+function clearChat(){history=[];$("chatlog").innerHTML=""}
+function inspect(code){
+ const stack=[];let quote=null,escape=false,line=1,errors=[];
+ const pairs={")":"(","]":"[","}":"{"};
+ for(let i=0;i<code.length;i++){let c=code[i];if(c==="\n")line++;
+  if(quote){if(escape){escape=false;continue}if(c==="\\"){escape=true;continue}if(c===quote)quote=null;continue}
+  if(c==="'"||c==='"'){quote=c;continue}
+  if(c==="-"&&code[i+1]==="-"){while(i<code.length&&code[i]!=="\n")i++;line++;continue}
+  if("([{".includes(c))stack.push({c,line});
+  else if(")]}".includes(c)){let last=stack.pop();if(!last||last.c!==pairs[c])errors.push("قوس إغلاق غير متطابق عند السطر "+line)}
+ }
+ if(quote)errors.push("اقتباس نصي غير مغلق");
+ if(stack.length)errors.push("يوجد قوس غير مغلق بدأ عند السطر "+stack[stack.length-1].line);
+ if(/\bthen\s+end\b/.test(code))errors.push("راجع وجود then و end متجاورين؛ قد يكون هناك شرط فارغ");
+ if(/local\s*=\s*/.test(code))errors.push("تعريف local غير مكتمل");
+ return errors;
+}
+function showCheck(target,errors){target.className="check "+(errors.length?"bad":"good");target.innerHTML="";let s=document.createElement("span");s.className="symbol";s.textContent=errors.length?"✕":"✓";let t=document.createElement("div");t.textContent=errors.length?"لم يجتز الفحص المبدئي":"اجتاز الفحص المبدئي";target.append(s,t);if(errors.length){let ul=document.createElement("ul");errors.forEach(x=>{let li=document.createElement("li");li.textContent=x;ul.append(li)});target.append(ul)}}
+function runCheck(){let e=inspect($("code").value);let target=$("editorCheck");target.className="check "+(e.length?"bad":"good");target.textContent=e.length?"✕ "+e.join(" — "):"✓ اجتاز الفحص المبدئي للأقواس والاقتباسات."}
+function testNow(){let e=inspect($("testCode").value);showCheck($("testResult"),e)}
+function copyToEditor(){$("code").value=$("testCode").value;go("editor")}
+async function copyCode(){try{await navigator.clipboard.writeText($("code").value);$("editorCheck").textContent="تم نسخ الكود."}catch{$("editorCheck").textContent="تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا."}}
+function downloadCode(){let blob=new Blob([$("code").value],{type:"text/plain"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ZXR-Script.lua";a.click();URL.revokeObjectURL(a.href)}
+function getSaved(){try{return JSON.parse(localStorage.getItem("zxr-scripts")||"[]")}catch{return[]}}
+function saveScript(){let name=prompt("اسم السكربت؟","MyScript");if(!name)return;let arr=getSaved();arr.unshift({name,code:$("code").value,date:new Date().toLocaleString("ar")});localStorage.setItem("zxr-scripts",JSON.stringify(arr.slice(0,50)));$("editorCheck").textContent="تم حفظ السكربت في مكتبتك."; }
+function refreshLibrary(){let list=$("savedList");list.innerHTML="";let arr=getSaved();if(!arr.length){list.textContent="لا توجد سكربتات محفوظة بعد.";return}arr.forEach((item,i)=>{let row=document.createElement("div");row.className="saved";let label=document.createElement("span");label.textContent=item.name+" · "+item.date;let actions=document.createElement("div");let open=document.createElement("button");open.className="btn";open.textContent="فتح";open.onclick=()=>{$("code").value=item.code;go("editor")};let del=document.createElement("button");del.className="btn";del.textContent="حذف";del.onclick=()=>{let a=getSaved();a.splice(i,1);localStorage.setItem("zxr-scripts",JSON.stringify(a));refreshLibrary()};actions.append(open,del);row.append(label,actions);list.append(row)})}
+checkApi();
+</script></body></html>
